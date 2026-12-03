@@ -21,6 +21,7 @@ export interface AdminApiToken extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     accessKey: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -34,6 +35,7 @@ export interface AdminApiToken extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Default: "". */
     description: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
@@ -44,6 +46,7 @@ export interface AdminApiToken extends Struct.CollectionTypeSchema {
         minLength: 1;
       }>;
     expiresAt: Schema.Attribute.DateTime;
+    /** Default: "content-api". Never `null`. */
     kind: Schema.Attribute.Enumeration<['content-api', 'admin']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'content-api'>;
@@ -52,6 +55,7 @@ export interface AdminApiToken extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'admin::api-token'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -63,6 +67,7 @@ export interface AdminApiToken extends Struct.CollectionTypeSchema {
       'admin::api-token-permission'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    /** Default: "read-only". */
     type: Schema.Attribute.Enumeration<['read-only', 'full-access', 'custom']> &
       Schema.Attribute.DefaultTo<'read-only'>;
     updatedAt: Schema.Attribute.DateTime;
@@ -92,6 +97,7 @@ export interface AdminApiTokenPermission extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     action: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -111,6 +117,45 @@ export interface AdminApiTokenPermission extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface AdminAuditLog extends Struct.CollectionTypeSchema {
+  collectionName: 'strapi_audit_logs';
+  info: {
+    displayName: 'Audit Log';
+    pluralName: 'audit-logs';
+    singularName: 'audit-log';
+  };
+  options: {
+    draftAndPublish: false;
+    timestamps: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    /** Required. Never `null`. */
+    action: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    /** Required. Never `null`. */
+    date: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'admin::audit-log'> &
+      Schema.Attribute.Private;
+    payload: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<'oneToOne', 'admin::user'>;
   };
 }
 
@@ -135,13 +180,16 @@ export interface AdminPermission extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     action: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
       }>;
+    /** Default: {}. */
     actionParameters: Schema.Attribute.JSON & Schema.Attribute.DefaultTo<{}>;
     apiToken: Schema.Attribute.Relation<'manyToOne', 'admin::api-token'>;
+    /** Default: []. */
     conditions: Schema.Attribute.JSON & Schema.Attribute.DefaultTo<[]>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -149,6 +197,7 @@ export interface AdminPermission extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'admin::permission'> &
       Schema.Attribute.Private;
+    /** Default: {}. */
     properties: Schema.Attribute.JSON & Schema.Attribute.DefaultTo<{}>;
     publishedAt: Schema.Attribute.DateTime;
     role: Schema.Attribute.Relation<'manyToOne', 'admin::role'>;
@@ -183,6 +232,7 @@ export interface AdminRole extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     code: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -196,6 +246,7 @@ export interface AdminRole extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'admin::role'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -240,9 +291,11 @@ export interface AdminSession extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     deviceId: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     expiresAt: Schema.Attribute.DateTime &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
@@ -250,10 +303,12 @@ export interface AdminSession extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'admin::session'> &
       Schema.Attribute.Private;
     metadata: Schema.Attribute.JSON & Schema.Attribute.Private;
+    /** Required. Never `null`. */
     origin: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    /** Required. Never `null`. */
     sessionId: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private &
@@ -263,6 +318,7 @@ export interface AdminSession extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     userId: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
@@ -290,6 +346,7 @@ export interface AdminTransferToken extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     accessKey: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -298,6 +355,7 @@ export interface AdminTransferToken extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Default: "". */
     description: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
@@ -312,6 +370,7 @@ export interface AdminTransferToken extends Struct.CollectionTypeSchema {
       'admin::transfer-token'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -351,6 +410,7 @@ export interface AdminTransferTokenPermission
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     action: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -396,12 +456,14 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   attributes: {
     apiTokens: Schema.Attribute.Relation<'oneToMany', 'admin::api-token'> &
       Schema.Attribute.Private;
+    /** Default: false. */
     blocked: Schema.Attribute.Boolean &
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.Private &
@@ -413,6 +475,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
       }>;
+    /** Default: false. */
     isActive: Schema.Attribute.Boolean &
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<false>;
@@ -473,6 +536,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required when published. `null` only in drafts. */
     description: Schema.Attribute.Text &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -480,6 +544,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Never `null`. */
     dynamic_zone: Schema.Attribute.DynamicZone<
       ['dynamic-zone.related-articles', 'dynamic-zone.cta']
     > &
@@ -544,6 +609,7 @@ export interface ApiBlogPageBlogPage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Never `null`. */
     dynamic_zone: Schema.Attribute.DynamicZone<
       [
         'dynamic-zone.testimonials',
@@ -763,6 +829,7 @@ export interface ApiLogoLogo extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required when published, only with `api.documents.strictRelations`. */
     image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::logo.logo'> &
@@ -794,6 +861,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Never `null`. */
     dynamic_zone: Schema.Attribute.DynamicZone<
       [
         'dynamic-zone.hero',
@@ -822,6 +890,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Default: "slug". `null` only in drafts. */
     slug: Schema.Attribute.UID &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -853,6 +922,7 @@ export interface ApiPlanPlan extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    /** Never `null`. */
     additional_perks: Schema.Attribute.Component<'shared.perks', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -868,6 +938,7 @@ export interface ApiPlanPlan extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Default: false. */
     featured: Schema.Attribute.Boolean &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -883,6 +954,7 @@ export interface ApiPlanPlan extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Never `null`. */
     perks: Schema.Attribute.Component<'shared.perks', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -928,6 +1000,7 @@ export interface ApiProductPageProductPage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Never `null`. */
     dynamic_zone: Schema.Attribute.DynamicZone<
       [
         'dynamic-zone.testimonials',
@@ -1033,6 +1106,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Never `null`. */
     dynamic_zone: Schema.Attribute.DynamicZone<
       ['dynamic-zone.related-products', 'dynamic-zone.cta']
     > &
@@ -1041,6 +1115,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Default: false. */
     featured: Schema.Attribute.Boolean &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1065,6 +1140,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    /** Never `null`. */
     perks: Schema.Attribute.Component<'shared.perks', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1186,21 +1262,35 @@ export interface PluginContentReleasesRelease
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    failureReason: Schema.Attribute.Enumeration<
+      ['missed_schedule', 'failed_before_upgrade']
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'plugin::content-releases.release'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    /** Default: "all_or_nothing". Never `null`. */
+    releaseCondition: Schema.Attribute.Enumeration<
+      ['all_or_nothing', 'allow_partial']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'all_or_nothing'>;
     releasedAt: Schema.Attribute.DateTime;
     scheduledAt: Schema.Attribute.DateTime;
+    /** Required. Never `null`. */
     status: Schema.Attribute.Enumeration<
-      ['ready', 'blocked', 'failed', 'done', 'empty']
+      ['ready', 'blocked', 'failed', 'done', 'partial', 'empty']
     > &
       Schema.Attribute.Required;
     timezone: Schema.Attribute.String;
+    totalPublishedEntries: Schema.Attribute.Integer;
+    totalSkippedEntries: Schema.Attribute.Integer;
+    totalUnpublishedEntries: Schema.Attribute.Integer;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1227,6 +1317,7 @@ export interface PluginContentReleasesReleaseAction
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     contentType: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1239,11 +1330,24 @@ export interface PluginContentReleasesReleaseAction
       'plugin::content-releases.release-action'
     > &
       Schema.Attribute.Private;
+    outcome: Schema.Attribute.Enumeration<
+      [
+        'published',
+        'unpublished',
+        'skipped_invalid',
+        'skipped_not_approved',
+        'skipped_error',
+        'skipped_held',
+        'skipped_missed',
+      ]
+    >;
     publishedAt: Schema.Attribute.DateTime;
+    reason: Schema.Attribute.JSON;
     release: Schema.Attribute.Relation<
       'manyToOne',
       'plugin::content-releases.release'
     >;
+    /** Required. Never `null`. */
     type: Schema.Attribute.Enumeration<['publish', 'unpublish']> &
       Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
@@ -1320,6 +1424,7 @@ export interface PluginReviewWorkflowsWorkflow
     };
   };
   attributes: {
+    /** Default: "[]". Never `null`. */
     contentTypes: Schema.Attribute.JSON &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'[]'>;
@@ -1332,6 +1437,7 @@ export interface PluginReviewWorkflowsWorkflow
       'plugin::review-workflows.workflow'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
@@ -1373,6 +1479,7 @@ export interface PluginReviewWorkflowsWorkflowStage
     };
   };
   attributes: {
+    /** Default: "#4945FF". */
     color: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#4945FF'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1425,6 +1532,7 @@ export interface PluginUploadFile extends Struct.CollectionTypeSchema {
     focalPoint: Schema.Attribute.JSON;
     folder: Schema.Attribute.Relation<'manyToOne', 'plugin::upload.folder'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     folderPath: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private &
@@ -1432,6 +1540,7 @@ export interface PluginUploadFile extends Struct.CollectionTypeSchema {
         minLength: 1;
       }>;
     formats: Schema.Attribute.JSON;
+    /** Required. Never `null`. */
     hash: Schema.Attribute.String & Schema.Attribute.Required;
     height: Schema.Attribute.Integer;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1440,17 +1549,22 @@ export interface PluginUploadFile extends Struct.CollectionTypeSchema {
       'plugin::upload.file'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     mime: Schema.Attribute.String & Schema.Attribute.Required;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String & Schema.Attribute.Required;
     previewUrl: Schema.Attribute.Text;
+    /** Required. Never `null`. */
     provider: Schema.Attribute.String & Schema.Attribute.Required;
     provider_metadata: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
     related: Schema.Attribute.Relation<'morphToMany'>;
+    /** Required. Never `null`. */
     size: Schema.Attribute.Decimal & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     url: Schema.Attribute.Text & Schema.Attribute.Required;
     width: Schema.Attribute.Integer;
   };
@@ -1486,17 +1600,20 @@ export interface PluginUploadFolder extends Struct.CollectionTypeSchema {
       'plugin::upload.folder'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
       }>;
     parent: Schema.Attribute.Relation<'manyToOne', 'plugin::upload.folder'>;
+    /** Required. Never `null`. */
     path: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 1;
       }>;
+    /** Required. Never `null`. */
     pathId: Schema.Attribute.Integer &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
@@ -1529,6 +1646,7 @@ export interface PluginUsersPermissionsPermission
     };
   };
   attributes: {
+    /** Required. Never `null`. */
     action: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1582,6 +1700,7 @@ export interface PluginUsersPermissionsRole
       'plugin::users-permissions.role'
     > &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1618,12 +1737,15 @@ export interface PluginUsersPermissionsUser
     timestamps: true;
   };
   attributes: {
+    /** Default: false. */
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
+    /** Default: false. */
     confirmed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1650,6 +1772,7 @@ export interface PluginUsersPermissionsUser
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    /** Required. Never `null`. */
     username: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -1659,11 +1782,51 @@ export interface PluginUsersPermissionsUser
   };
 }
 
+declare global {
+  namespace Strapi {
+    namespace Registries {
+      interface AppContentTypeSchemas {
+        'admin::api-token': AdminApiToken;
+        'admin::api-token-permission': AdminApiTokenPermission;
+        'admin::audit-log': AdminAuditLog;
+        'admin::permission': AdminPermission;
+        'admin::role': AdminRole;
+        'admin::session': AdminSession;
+        'admin::transfer-token': AdminTransferToken;
+        'admin::transfer-token-permission': AdminTransferTokenPermission;
+        'admin::user': AdminUser;
+        'api::article.article': ApiArticleArticle;
+        'api::blog-page.blog-page': ApiBlogPageBlogPage;
+        'api::category.category': ApiCategoryCategory;
+        'api::faq.faq': ApiFaqFaq;
+        'api::global.global': ApiGlobalGlobal;
+        'api::logo.logo': ApiLogoLogo;
+        'api::page.page': ApiPagePage;
+        'api::plan.plan': ApiPlanPlan;
+        'api::product-page.product-page': ApiProductPageProductPage;
+        'api::product.product': ApiProductProduct;
+        'api::redirection.redirection': ApiRedirectionRedirection;
+        'api::testimonial.testimonial': ApiTestimonialTestimonial;
+        'plugin::content-releases.release': PluginContentReleasesRelease;
+        'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
+        'plugin::i18n.locale': PluginI18NLocale;
+        'plugin::review-workflows.workflow': PluginReviewWorkflowsWorkflow;
+        'plugin::review-workflows.workflow-stage': PluginReviewWorkflowsWorkflowStage;
+        'plugin::upload.file': PluginUploadFile;
+        'plugin::upload.folder': PluginUploadFolder;
+        'plugin::users-permissions.permission': PluginUsersPermissionsPermission;
+        'plugin::users-permissions.role': PluginUsersPermissionsRole;
+        'plugin::users-permissions.user': PluginUsersPermissionsUser;
+      }
+    }
+  }
+}
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ContentTypeSchemas {
       'admin::api-token': AdminApiToken;
       'admin::api-token-permission': AdminApiTokenPermission;
+      'admin::audit-log': AdminAuditLog;
       'admin::permission': AdminPermission;
       'admin::role': AdminRole;
       'admin::session': AdminSession;
