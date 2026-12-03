@@ -20,10 +20,10 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.58.0",
+    "@strapi/plugin-cloud": "0.0.0-experimental.09b95baa1be268840ddc6621a6b9507a953645ae",
     "@strapi/plugin-seo": "^2.0.9",
-    "@strapi/plugin-users-permissions": "5.58.0",
-    "@strapi/strapi": "5.58.0",
+    "@strapi/plugin-users-permissions": "0.0.0-experimental.09b95baa1be268840ddc6621a6b9507a953645ae",
+    "@strapi/strapi": "0.0.0-experimental.09b95baa1be268840ddc6621a6b9507a953645ae",
     "better-sqlite3": "11.7.0",
     "pluralize": "^8.0.0",
     "react": "^18.0.0",
