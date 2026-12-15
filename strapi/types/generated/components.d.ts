@@ -26,6 +26,7 @@ export interface CardsGraphCard extends Struct.ComponentSchema {
     highlighted_text: Schema.Attribute.String;
     span: Schema.Attribute.Enumeration<['one', 'two', 'three']>;
     title: Schema.Attribute.String;
+    /** Never `null`. */
     top_items: Schema.Attribute.Component<'items.graph-card-top-items', true>;
   };
 }
@@ -83,6 +84,7 @@ export interface DynamicZoneCta extends Struct.ComponentSchema {
     icon: 'cursor';
   };
   attributes: {
+    /** Never `null`. */
     CTAs: Schema.Attribute.Component<'shared.button', true>;
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
@@ -133,6 +135,7 @@ export interface DynamicZoneFormNextToSection extends Struct.ComponentSchema {
     form: Schema.Attribute.Component<'shared.form', false>;
     heading: Schema.Attribute.String;
     section: Schema.Attribute.Component<'shared.section', false>;
+    /** Never `null`. */
     social_media_icon_links: Schema.Attribute.Component<
       'shared.social-media-icon-links',
       true
@@ -149,6 +152,7 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
+    /** Never `null`. */
     CTAs: Schema.Attribute.Component<'shared.button', true>;
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
@@ -164,6 +168,7 @@ export interface DynamicZoneHowItWorks extends Struct.ComponentSchema {
   };
   attributes: {
     heading: Schema.Attribute.String;
+    /** Never `null`. */
     steps: Schema.Attribute.Component<'shared.steps', true>;
     sub_heading: Schema.Attribute.String;
   };
@@ -178,6 +183,7 @@ export interface DynamicZoneLaunches extends Struct.ComponentSchema {
   };
   attributes: {
     heading: Schema.Attribute.String;
+    /** Never `null`. */
     launches: Schema.Attribute.Component<'shared.launches', true>;
     sub_heading: Schema.Attribute.String;
   };
@@ -253,9 +259,12 @@ export interface GlobalFooter extends Struct.ComponentSchema {
     copyright: Schema.Attribute.String;
     description: Schema.Attribute.String;
     designed_developed_by: Schema.Attribute.String;
+    /** Never `null`. */
     internal_links: Schema.Attribute.Component<'shared.link', true>;
     logo: Schema.Attribute.Relation<'oneToOne', 'api::logo.logo'>;
+    /** Never `null`. */
     policy_links: Schema.Attribute.Component<'shared.link', true>;
+    /** Never `null`. */
     social_media_links: Schema.Attribute.Component<'shared.link', true>;
   };
 }
@@ -267,8 +276,10 @@ export interface GlobalNavbar extends Struct.ComponentSchema {
     icon: 'bold';
   };
   attributes: {
+    /** Never `null`. */
     left_navbar_items: Schema.Attribute.Component<'shared.link', true>;
     logo: Schema.Attribute.Relation<'oneToOne', 'api::logo.logo'>;
+    /** Never `null`. */
     right_navbar_items: Schema.Attribute.Component<'shared.link', true>;
   };
 }
@@ -295,6 +306,7 @@ export interface ItemsInput extends Struct.ComponentSchema {
   attributes: {
     name: Schema.Attribute.String;
     placeholder: Schema.Attribute.String;
+    /** Default: "text". */
     type: Schema.Attribute.Enumeration<
       [
         'text',
@@ -365,6 +377,7 @@ export interface SharedButton extends Struct.ComponentSchema {
     >;
     text: Schema.Attribute.String;
     URL: Schema.Attribute.String;
+    /** Default: "primary". */
     variant: Schema.Attribute.Enumeration<
       ['simple', 'outline', 'primary', 'muted']
     > &
@@ -380,6 +393,7 @@ export interface SharedForm extends Struct.ComponentSchema {
     icon: 'paperPlane';
   };
   attributes: {
+    /** Never `null`. */
     inputs: Schema.Attribute.Component<'items.input', true>;
   };
 }
@@ -434,6 +448,7 @@ export interface SharedSection extends Struct.ComponentSchema {
   attributes: {
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
+    /** Never `null`. */
     users: Schema.Attribute.Component<'shared.user', true>;
   };
 }
@@ -447,6 +462,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
   attributes: {
     canonicalURL: Schema.Attribute.String;
     keywords: Schema.Attribute.Text;
+    /** Required when the parent is published. `null` only in drafts. */
     metaDescription: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -454,6 +470,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
       }>;
     metaImage: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
     metaRobots: Schema.Attribute.String;
+    /** Required when the parent is published. `null` only in drafts. */
     metaTitle: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -473,6 +490,7 @@ export interface SharedSocialMediaIconLinks extends Struct.ComponentSchema {
   };
   attributes: {
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    /** Never `null`. */
     link: Schema.Attribute.Component<'shared.link', true>;
   };
 }
@@ -505,6 +523,46 @@ export interface SharedUser extends Struct.ComponentSchema {
   };
 }
 
+declare global {
+  namespace Strapi {
+    namespace Registries {
+      interface ComponentSchemas {
+        'cards.globe-card': CardsGlobeCard;
+        'cards.graph-card': CardsGraphCard;
+        'cards.ray-card': CardsRayCard;
+        'cards.social-media-card': CardsSocialMediaCard;
+        'dynamic-zone.brands': DynamicZoneBrands;
+        'dynamic-zone.cta': DynamicZoneCta;
+        'dynamic-zone.faq': DynamicZoneFaq;
+        'dynamic-zone.features': DynamicZoneFeatures;
+        'dynamic-zone.form-next-to-section': DynamicZoneFormNextToSection;
+        'dynamic-zone.hero': DynamicZoneHero;
+        'dynamic-zone.how-it-works': DynamicZoneHowItWorks;
+        'dynamic-zone.launches': DynamicZoneLaunches;
+        'dynamic-zone.pricing': DynamicZonePricing;
+        'dynamic-zone.related-articles': DynamicZoneRelatedArticles;
+        'dynamic-zone.related-products': DynamicZoneRelatedProducts;
+        'dynamic-zone.testimonials': DynamicZoneTestimonials;
+        'global.footer': GlobalFooter;
+        'global.navbar': GlobalNavbar;
+        'items.graph-card-top-items': ItemsGraphCardTopItems;
+        'items.input': ItemsInput;
+        'items.left-navbar-items': ItemsLeftNavbarItems;
+        'items.ray-items': ItemsRayItems;
+        'shared.button': SharedButton;
+        'shared.form': SharedForm;
+        'shared.launches': SharedLaunches;
+        'shared.link': SharedLink;
+        'shared.perks': SharedPerks;
+        'shared.section': SharedSection;
+        'shared.seo': SharedSeo;
+        'shared.social-media-icon-links': SharedSocialMediaIconLinks;
+        'shared.steps': SharedSteps;
+        'shared.user': SharedUser;
+      }
+    }
+  }
+}
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
