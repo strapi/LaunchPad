@@ -92,6 +92,10 @@ yarn use             # show the current target
 startup, so switching while it is running requires a restart — `yarn use`
 warns you when that is the case.
 
+### Connect an AI agent (MCP)
+
+Strapi's MCP server is on in LaunchPad, at http://localhost:1337/mcp. Claude Code, Cursor and other MCP clients can connect to it with an admin token, then read and write LaunchPad's content. A local plugin adds 3 tools: one counts the content, one finds missing SEO and one finds missing translations. To connect a client and try an agent session, read [MCP.md](./MCP.md).
+
 ### Checking your environment
 
 ```sh

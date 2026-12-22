@@ -1,0 +1,12 @@
+{
+  "name": "launchpad-insights",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP tools that answer questions about LaunchPad's content: what exists, what is missing SEO, what is missing a translation.",
+  "strapi": {
+    "kind": "plugin",
+    "name": "launchpad-insights",
+    "displayName": "LaunchPad Insights",
+    "description": "MCP tools that answer questions about LaunchPad's content."
+  }
+}
