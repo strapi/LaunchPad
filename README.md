@@ -128,7 +128,7 @@ To connect an agent:
    claude mcp add strapi-launchpad --transport http http://localhost:1337/mcp -H "Authorization: Bearer YOUR_ADMIN_TOKEN"
    ```
 
-4. Ask the agent something, for example: "Which LaunchPad articles are missing SEO? Write a meta title and a meta description for the English ones and save them as drafts."
+4. Ask the agent something, for example: "Which LaunchPad articles are missing SEO? Write a meta title and a meta description for the English ones, use each article's image as the meta image, and save them as drafts."
 
 Open **LaunchPad Insights** in the admin before and after you ask: on the seeded data, the SEO gaps go down from 6 to 3.
 

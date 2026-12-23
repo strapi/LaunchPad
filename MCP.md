@@ -97,9 +97,11 @@ The agent writes the files in `strapi/src/api/case-study/`, and Strapi restarts.
 
 The agent calls `create_case-study`. Set the slug in the prompt or let the agent write it: the create tool doesn't fill it in from the title.
 
-**Fix SEO.** _"Which articles are missing SEO? Write a meta title and description for each, from the article, and save them as drafts."_
+**Fix SEO.** _"Which articles are missing SEO? Write a meta title and description for each, from the article, use the article's image as the meta image, and save them as drafts."_
 
 The agent calls `find_seo_gaps`. On freshly seeded data, it finds the 3 articles, in both locales, with no SEO component. Then it calls `get_article` and `update_article` for each one. The update tool needs the article's required fields again (`title`, `description` and `slug`), so the agent reads the article first.
+
+`find_seo_gaps` also counts a missing meta image as a gap. The MCP server can't upload files, but `get_article` returns the article's image with its `id`. The agent passes that `id` as `seo.metaImage`, and the entry leaves the SEO gaps list.
 
 **Review and publish.** Open the admin, check the drafts, and publish them yourself.
 
@@ -107,7 +109,7 @@ The agent calls `find_seo_gaps`. On freshly seeded data, it finds the 3 articles
 
 From [Strapi's MCP docs](https://docs.strapi.io/cms/features/strapi-mcp-server):
 
-- It can't upload files to the Media Library.
+- It can't upload files to the Media Library. An entry can still use a file that is already there, by its `id`.
 - The list and get tools don't populate nested data.
 - The tool schemas don't describe what's inside a dynamic zone. LaunchPad builds its pages from dynamic zones, so it's best to let the agent edit flat content: articles, products, FAQs, testimonials and new types like Case Study.
 
