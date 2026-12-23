@@ -7,6 +7,7 @@ This repository contains the following:
 
 - A Strapi project with content-types and data already onboard
 - A Next.js client that's primed and ready to fetch the content from Strapi faster than you can say "blast off!"
+- Strapi's MCP server, turned on, and a local plugin with MCP tools and an admin page, so AI agents can work with the content
 
 ## 🌌 Get started
 
@@ -101,6 +102,38 @@ yarn check:env
 Verifies that `PREVIEW_SECRET` matches between `strapi/.env` and every
 frontend. A mismatch is the usual cause of preview coming back 401.
 
+## 5. Connect an AI agent (MCP)
+
+LaunchPad turns on Strapi's [MCP server](https://docs.strapi.io/cms/features/strapi-mcp-server). AI clients such as Claude Code and Cursor connect to it at http://localhost:1337/mcp with an admin token. The agent can then read, create, update and publish LaunchPad's content, within the permissions of its token.
+
+LaunchPad also has a local plugin, **LaunchPad Insights**, in [`strapi/src/plugins/launchpad-insights`](./strapi/src/plugins/launchpad-insights). It adds 2 things:
+
+- 3 MCP tools that answer questions about LaunchPad's content:
+
+  | Tool                        | What it answers                                                                 |
+  | --------------------------- | ------------------------------------------------------------------------------- |
+  | `get_content_overview`      | How many entries each content type has, per locale, and how many are published. |
+  | `find_seo_gaps`             | Which entries are missing SEO: a meta title, a meta description or an image.    |
+  | `find_missing_translations` | Which entries exist in one locale but not in another.                           |
+
+- A **LaunchPad Insights** page in the admin menu. It shows the same results as the 3 tools, with a link to each entry in the Content Manager.
+
+To connect an agent:
+
+1. Start Strapi (step 4) and sign in to the admin at http://localhost:1337/admin.
+2. Go to **Settings → Administration panel → Admin Tokens** and create a token. Give it the content permissions the agent needs, and **Plugins → LaunchPad Insights → Read content insights** for the plugin's tools.
+3. Add the server to your AI client. For Claude Code, run this with your token:
+
+   ```sh
+   claude mcp add strapi-launchpad --transport http http://localhost:1337/mcp -H "Authorization: Bearer YOUR_ADMIN_TOKEN"
+   ```
+
+4. Ask the agent something, for example: "Which LaunchPad articles are missing SEO? Write a meta title and a meta description for the English ones, use each article's image as the meta image, and save them as drafts."
+
+Open **LaunchPad Insights** in the admin before and after you ask: on the seeded data, the SEO gaps go down from 6 to 3.
+
+The MCP server is on by default. To turn it off, set `MCP_ENABLED=false` in `strapi/.env`. [MCP.md](./MCP.md) has the Cursor setup, a longer agent session and what the MCP server can't do.
+
 ## Features Overview ✨
 
 ### User
@@ -124,6 +157,7 @@ frontend. A mismatch is the usual cause of preview coming back 401.
 - [Internationalization (i18n)](https://strapi.io/features/internationalization): Internationalization (i18n) lets you create many content versions, also called locales, in different languages and for different countries.<br />
 - [Audit Logs](https://strapi.io/blog/reasons-and-best-practices-for-using-audit-logs-in-your-application): The Audit Logs section provides a searchable and filterable display of all activities performed by users of the Strapi application<br />
 - [Data transfer](https://strapi.io/blog/importing-exporting-and-transferring-data-with-the-strapi-cli): Streams your data from one Strapi instance to another Strapi instance.<br />
+- [MCP server](https://docs.strapi.io/cms/features/strapi-mcp-server): AI clients such as Claude Code and Cursor connect to Strapi with an admin token, then read and write content within the token's permissions.<br />
 - [Review Worfklows](https://docs.strapi.io/user-docs/settings/review-workflows): Create and manage any desired review stages for your content, enabling your team to collaborate in the content creation flow from draft to publication. <br />
 
 ## Resources

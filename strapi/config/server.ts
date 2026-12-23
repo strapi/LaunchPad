@@ -4,4 +4,10 @@ export default ({ env }) => ({
   app: {
     keys: env.array('APP_KEYS') || ['tobemodified1', 'tobemodified2'],
   },
+  // Strapi's MCP server, at /mcp. AI clients connect to it with an admin token.
+  // On by default in LaunchPad. Set MCP_ENABLED=false to turn it off.
+  // https://docs.strapi.io/cms/features/strapi-mcp-server
+  mcp: {
+    enabled: env.bool('MCP_ENABLED', true),
+  },
 });
