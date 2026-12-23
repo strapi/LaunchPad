@@ -2,7 +2,7 @@
 
 const { PLUGIN_ID, READ_ACTION } = require('./constants');
 
-// Registers the admin permission the MCP tools check. It shows up under
+// Registers the admin permission the MCP tools and the admin page check. It shows up under
 // Settings > Roles > Plugins, and in the permissions of an admin token.
 const bootstrap = async ({ strapi }) => {
   await strapi.service('admin::permission').actionProvider.registerMany([

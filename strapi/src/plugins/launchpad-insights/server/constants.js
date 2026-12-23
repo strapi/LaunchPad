@@ -2,7 +2,7 @@
 
 const PLUGIN_ID = 'launchpad-insights';
 
-// One admin permission gates every MCP tool of this plugin.
+// One admin permission gates every MCP tool of this plugin and its admin page.
 const READ_ACTION = 'read';
 const MCP_AUTH_ACTION = `plugin::${PLUGIN_ID}.${READ_ACTION}`;
 
