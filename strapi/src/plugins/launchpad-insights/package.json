@@ -2,11 +2,22 @@
   "name": "launchpad-insights",
   "version": "0.1.0",
   "private": true,
-  "description": "MCP tools that answer questions about LaunchPad's content: what exists, what is missing SEO, what is missing a translation.",
+  "description": "An admin page and MCP tools that answer questions about LaunchPad content: what exists, what is missing SEO, what is missing a translation.",
   "strapi": {
     "kind": "plugin",
     "name": "launchpad-insights",
     "displayName": "LaunchPad Insights",
-    "description": "MCP tools that answer questions about LaunchPad's content."
+    "description": "An admin page and MCP tools that answer questions about LaunchPad content."
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "import": "./admin/src/index.jsx",
+      "default": "./admin/src/index.jsx"
+    },
+    "./strapi-server": {
+      "require": "./strapi-server.js",
+      "default": "./strapi-server.js"
+    }
   }
 }

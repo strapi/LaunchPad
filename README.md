@@ -94,7 +94,7 @@ warns you when that is the case.
 
 ### Connect an AI agent (MCP)
 
-Strapi's MCP server is on in LaunchPad, at http://localhost:1337/mcp. Claude Code, Cursor and other MCP clients can connect to it with an admin token, then read and write LaunchPad's content. A local plugin adds 3 tools: one counts the content, one finds missing SEO and one finds missing translations. To connect a client and try an agent session, read [MCP.md](./MCP.md).
+Strapi's MCP server is on in LaunchPad, at http://localhost:1337/mcp. Claude Code, Cursor and other MCP clients can connect to it with an admin token, then read and write LaunchPad's content. A local plugin adds 3 tools: one counts the content, one finds missing SEO and one finds missing translations. The same plugin adds a **LaunchPad Insights** page to the admin that shows the same results. To connect a client and try an agent session, read [MCP.md](./MCP.md).
 
 ### Checking your environment
 

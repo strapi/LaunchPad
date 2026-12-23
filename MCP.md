@@ -5,7 +5,7 @@ LaunchPad turns on Strapi's [MCP server](https://docs.strapi.io/cms/features/str
 This guide shows:
 
 1. How to connect Claude Code or Cursor to LaunchPad.
-2. What the `launchpad-insights` plugin adds: 3 MCP tools that answer questions about LaunchPad's content.
+2. What the `launchpad-insights` plugin adds: 3 MCP tools that answer questions about LaunchPad's content, and an admin page that shows the same answers.
 3. A short agent session: add a content type, fill it with content through MCP, and fix missing SEO.
 
 ## What the agent can use
@@ -21,6 +21,19 @@ The local plugin in [`strapi/src/plugins/launchpad-insights`](./strapi/src/plugi
 | `find_missing_translations` | Which entries exist in one locale but not in another.                                                               |
 
 A token only sees the plugin's tools if it has the **Plugins → LaunchPad Insights → Read content insights** permission.
+
+## The LaunchPad Insights admin page
+
+The plugin also adds **LaunchPad Insights** to the admin menu. The page shows what the 3 tools return, so you can see in the admin what an agent sees through MCP:
+
+- 4 totals: entries, drafts, SEO gaps and missing translations.
+- The content overview, per content type and locale (`get_content_overview`).
+- The SEO gaps, with what is missing for each entry (`find_seo_gaps`).
+- The entries missing a translation (`find_missing_translations`).
+
+Each entry links to the Content Manager in the right locale. A locale menu filters the overview and the SEO gaps. The page needs the same **Read content insights** permission as the tools.
+
+A good way to demo it: open the page, ask the agent to fix the missing SEO, then reload the page and watch the SEO gaps go down.
 
 ## 1. Run LaunchPad
 
@@ -105,6 +118,8 @@ The plugin follows the [Extend the MCP server](https://docs.strapi.io/cms/plugin
 - `server/register.js` registers the tools in the `register()` phase, before the MCP server starts.
 - `server/bootstrap.js` registers the `plugin::launchpad-insights.read` permission. Every tool requires it.
 - `server/services/insights.js` runs the queries. Each tool in `server/mcp/tools/` is a thin wrapper around the service.
+- `server/routes/index.js` and `server/controllers/insights.js` give the admin page 3 routes that call the same service. They require the same permission.
+- `admin/src/index.jsx` adds the menu link, and `admin/src/pages/InsightsPage.jsx` is the page.
 - `get_content_overview` passes its definition straight to `strapi.ai.mcp.registerTool()`. The other two use `ai.mcp.defineTool()` from `@strapi/strapi`, then `registerTool()`.
 
-The plugin is plain JavaScript, so it needs no build step. Strapi loads it from `strapi/src/plugins/launchpad-insights` in development and in production.
+The plugin is plain JavaScript, so its server code needs no build step. Strapi bundles the admin page with the rest of the admin panel. Strapi loads it from `strapi/src/plugins/launchpad-insights` in development and in production.
