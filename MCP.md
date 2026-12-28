@@ -110,7 +110,7 @@ The agent calls `find_seo_gaps`. On freshly seeded data, it finds the 3 articles
 From [Strapi's MCP docs](https://docs.strapi.io/cms/features/strapi-mcp-server):
 
 - It can't upload files to the Media Library. An entry can still use a file that is already there, by its `id`.
-- The list and get tools don't populate nested data.
+- The list and get tools return each relation as a document ID and a locale, without the related entry's fields.
 - The tool schemas don't describe what's inside a dynamic zone. LaunchPad builds its pages from dynamic zones, so it's best to let the agent edit flat content: articles, products, FAQs, testimonials and new types like Case Study.
 
 ## How the plugin registers its tools
