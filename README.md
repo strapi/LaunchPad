@@ -15,7 +15,7 @@ Strap yourself in! You can get started with this project on your local machine b
 
 ### Prerequisites
 
-- **Node.js** v18 or higher
+- **Node.js** v22.19 to v26 (the versions the Strapi app in `strapi/` supports)
 - **Yarn** as your package manager (this project uses Yarn internally for its scripts)
 
 > **Don't have Yarn installed?** You can enable it via Node.js Corepack:
