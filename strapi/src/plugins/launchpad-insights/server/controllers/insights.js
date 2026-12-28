@@ -6,12 +6,10 @@ const { PLUGIN_ID } = require('../constants');
 module.exports = ({ strapi }) => {
   const service = () => strapi.plugin(PLUGIN_ID).service('insights');
 
+  // The service throws a ValidationError for an unknown locale or content type, which
+  // Strapi returns as a 400 with its message. Any other error stays a 500.
   const respond = async (ctx, run) => {
-    try {
-      ctx.body = await run();
-    } catch (error) {
-      ctx.badRequest(error.message);
-    }
+    ctx.body = await run();
   };
 
   const optional = (value) =>

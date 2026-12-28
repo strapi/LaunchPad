@@ -1,5 +1,7 @@
 'use strict';
 
+const { errors } = require('@strapi/utils');
+
 const {
   META_DESCRIPTION_MIN_LENGTH,
   META_TITLE_MAX_LENGTH,
@@ -60,7 +62,7 @@ module.exports = ({ strapi }) => {
       return all;
     }
     if (all.includes(locale) === false) {
-      throw new Error(
+      throw new errors.ValidationError(
         `Unknown locale "${locale}". This project has: ${all.join(', ')}.`
       );
     }
@@ -191,6 +193,10 @@ module.exports = ({ strapi }) => {
 
     async findMissingTranslations({ contentType: uid, limit = 50 } = {}) {
       const locales = await getLocaleCodes();
+      const defaultLocale = await strapi
+        .plugin('i18n')
+        .service('locales')
+        .getDefaultLocale();
       let contentTypes = getApiContentTypes().filter(isLocalized);
 
       if (uid !== undefined) {
@@ -198,7 +204,7 @@ module.exports = ({ strapi }) => {
           (contentType) => contentType.uid === uid
         );
         if (contentTypes.length === 0) {
-          throw new Error(
+          throw new errors.ValidationError(
             `"${uid}" is not a localized content type of this project.`
           );
         }
@@ -224,7 +230,8 @@ module.exports = ({ strapi }) => {
             locales: new Set(),
           };
           document.locales.add(row.locale);
-          if (document.label === null || row.locale === 'en') {
+          // Name each entry after its default-locale version when it has one.
+          if (document.label === null || row.locale === defaultLocale) {
             document.label = getLabel(row, labelField);
           }
           byDocument.set(row.documentId, document);
