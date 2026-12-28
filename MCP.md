@@ -1,6 +1,6 @@
 # Use LaunchPad with an AI agent (Strapi MCP)
 
-LaunchPad turns on Strapi's [MCP server](https://docs.strapi.io/cms/features/strapi-mcp-server). An AI client such as Claude Code or Cursor connects to it at `/mcp` with an admin token. The client can then read and write LaunchPad's content with the same permissions as the token.
+LaunchPad comes with Strapi's [MCP server](https://docs.strapi.io/cms/features/strapi-mcp-server) set up, but turned off. Once you turn it on, an AI client such as Claude Code or Cursor connects to it at `/mcp` with an admin token. The client can then read and write LaunchPad's content with the same permissions as the token.
 
 This guide shows:
 
@@ -37,9 +37,9 @@ A good way to demo it: open the page, ask the agent to fix the missing SEO, then
 
 ## 1. Run LaunchPad
 
-Follow the README: `yarn setup`, `yarn seed`, then `yarn dev`. The Strapi log shows `[MCP] Server available at /mcp`.
+Follow the README: `yarn setup` and `yarn seed`. Then turn on the MCP server: in `strapi/.env`, set `MCP_ENABLED=true`. Run `yarn dev`. The Strapi log shows `[MCP] Server available at /mcp`.
 
-The MCP server is on by default. To turn it off, set `MCP_ENABLED=false` in `strapi/.env`.
+The MCP server is off by default, so a LaunchPad instance only answers at `/mcp` when someone turns it on.
 
 ## 2. Create an admin token
 
